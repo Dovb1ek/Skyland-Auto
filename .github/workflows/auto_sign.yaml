@@ -44,4 +44,8 @@ jobs:
           SKYLAND_COMMENT_COUNT: ${{ secrets.SKYLAND_COMMENT_COUNT || vars.SKYLAND_COMMENT_COUNT }}
           SKYLAND_COMMENT_TEXTS: ${{ secrets.SKYLAND_COMMENT_TEXTS || vars.SKYLAND_COMMENT_TEXTS }}
         run: |
+          if [ -z "$TOKEN" ]; then
+            echo "未配置 TOKEN Secret，跳过本次签到。请按 README 第三步在 Secrets 中添加 TOKEN 后重试。"
+            exit 0
+          fi
           python src/main.py
