@@ -1,0 +1,12 @@
+build
+dist
+skyland.spec
+logs
+.idea
+TOKEN.txt
+.pyc
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
