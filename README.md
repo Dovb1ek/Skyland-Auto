@@ -130,6 +130,28 @@ flowchart LR
 </details>
 
 <details>
+<summary>可选：还没有 Server酱，怎么注册并拿到 SendKey？</summary>
+
+不填 `SC3_SENDKEY` 也能正常签到，想收手机推送时再按下面步骤注册 [Server酱 Max](https://max.ft07.com/)：
+
+1. 打开 [Server酱 Max 控制台](https://max.ft07.com/)，填邮箱和验证码登录；首次登录会自动创建账号，如页面要求邀请码，按页面提示填写。
+2. 在控制台左侧进入 **App 下载与登录**，按手机系统下载安装 SCMax App；打开后用网页上的二维码或同一邮箱登录，并按提示允许通知权限。
+3. 在 App 的 **我的 › 本机诊断** 点一次发送测试推送，手机能收到说明通道正常；收不到时按页面提示检查通知权限和系统推送设置。
+4. 回到控制台的 **Key 管理**（或 App 底部 **Key**），复制形如 `scx-<uid>-...` 的 SendKey。
+5. 把这把 SendKey 填到第三步的 `SC3_SENDKEY` 里，再按第四步手动运行一次，手机就会收到本次运行结果。专属域名和 `uid` 不用单独填写，程序会从 Key 里自动解析。
+
+注意：
+
+- 一把 Key 对应一个 `SC3_SENDKEY`，只填一个，不要用逗号拼接。
+- 按官方说明免费版每天可推送 5 条，每天定时运行一次够用；同一天反复手动试跑可能用完当天额度，具体以官网为准。
+- 已经用过旧 Server酱³ 的话，原来的 `sctp...` Key 也能直接填进 `SC3_SENDKEY`；想换成 Max 或开启旧 Key 接管，见 [手机推送与 Server酱 Max 迁移](docs/configuration.md#手机推送与-server酱-max-迁移)。
+- SendKey 和 `TOKEN` 一样只放在仓库的 Secrets 里，不要发到公开的地方。
+
+官方快速上手：[3 分钟发出第一条推送](https://doc.max.ft07.com/quickstart/)
+
+</details>
+
+<details>
 <summary>可选：失败时要不要发邮件提醒？评论文案要不要自定义？</summary>
 
 **失败时要不要发邮件提醒？**
